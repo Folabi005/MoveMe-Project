@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11634d">
+    <title>MoveMe — your next ride</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2311634d%22/><text x=%2216%22 y=%2223%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2222%22 font-weight=%22700%22 fill=%22white%22>M</text></svg>">
+    <link rel="stylesheet" href="/static/styles.css?v=2">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MoveMe home">
+        <span class="brand-mark">M</span><span>MoveMe</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <div id="account"></div>
+    </header>
+    <main>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <section id="welcome" class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A BETTER WAY TO MOVE</p>
+          <h1>Your journey.<br>Your <span>kind</span> of ride.</h1>
+          <p class="lead">Skip the guesswork. Find a ride that fits your plans, travel your way, and enjoy getting there.</p>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-glow"></div>
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <svg class="route-drawing" viewBox="0 0 480 210" fill="none">
+              <path d="M37 152C94 152 94 53 168 53S242 158 306 158 376 77 443 77" stroke="white" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 13"/>
+              <circle cx="37" cy="152" r="13" fill="#c6f477" stroke="#fff" stroke-width="5"/>
+              <circle cx="443" cy="77" r="13" fill="#fff" stroke="#c6f477" stroke-width="5"/>
+              <circle cx="306" cy="158" r="6" fill="#fff"/>
+            </svg>
+            <div class="art-label label-start"><span class="location-dot"></span><span><small>YOUR PICKUP</small><strong>Right where you are</strong></span></div>
+            <div class="art-label label-end"><span class="destination-pin">↗</span><span><small>YOUR DESTINATION</small><strong>Where you need to be</strong></span></div>
+            <div class="art-sticker"><span class="sticker-star">✳</span><span><strong>Your city,</strong><br>your own way.</span></div>
+            <div class="art-sparkle sparkle-one">✳</div>
+            <div class="art-sparkle sparkle-two">✦</div>
+          </div>
+          <div class="hero-points" id="how-it-works">
+            <span><b>01</b> Pick your route</span>
+            <span><b>02</b> Choose your ride</span>
+            <span><b>03</b> Get moving</span>
+          </div>
+        </div>
+        <div class="auth-grid">
+          <form id="login-form" class="panel">
+            <p class="form-eyebrow">YOUR NEXT RIDE IS CLOSER</p>
+            <h2>Good to have<br>you back.</h2>
+            <p class="form-intro">Sign in and get back to where you’re going.</p>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+            <button class="submit-button" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
+            <p class="muted">New around here? <button class="text-button" type="button" data-show-register>Create your account</button></p>
+          </form>
+          <form id="register-form" class="panel hidden">
+            <p class="form-eyebrow">LET’S GET YOU MOVING</p>
+            <h2>Make room<br>for more.</h2>
+            <p class="form-intro">A few details and you’re on your way.</p>
+            <label>Full name<input name="full_name" required minlength="2" maxlength="120"></label>
+            <label>Email<input name="email" type="email" required></label>
+            <label>Phone<input name="phone" type="tel" required></label>
+            <label>Password<input name="password" type="password" required minlength="12" autocomplete="new-password"></label>
+            <label>I'm joining as
+              <select name="role"><option value="passenger">Passenger</option><option value="driver">Driver</option></select>
+            </label>
+            <button class="submit-button" type="submit"><span>Create account</span><span aria-hidden="true">→</span></button>
+            <p class="muted">Already registered? <button class="text-button" type="button" data-show-login>Sign in</button></p>
+          </form>
+        </div>
+      </section>
+      <section id="dashboard" class="hidden">
+        <div class="page-heading">
+          <div><p class="eyebrow" id="role-label"></p><h1 id="greeting"></h1></div>
+          <p class="lead">Your next trip starts here.</p>
+        </div>
+        <div id="passenger-view" class="hidden"></div>
+        <div id="driver-view" class="hidden"></div>
+        <div id="admin-view" class="hidden"></div>
+        <section class="issue-box">
+          <h2>Need a hand?</h2>
+          <form id="issue-form" class="inline-form">
+            <label>Tell our team what happened<input name="description" minlength="5" maxlength="2000" required></label>
+            <label>Trip ID (optional)<input name="departure_id" type="number" min="1"></label>
+            <button type="submit">Report an issue</button>
+          </form>
+        </section>
+      </section>
+    </main>
+    <footer><span class="footer-brand">MoveMe<span class="footer-dot">.</span></span><span>Good journeys begin with MoveMe.</span></footer>
+    <script src="/static/app.js?v=3" defer></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+services:
+  moveme:
+    build: .
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    environment:
+      MOVEME_ENVIRONMENT: production
+      MOVEME_DATABASE_URL: sqlite:////data/moveme.db
+      MOVEME_SECRET_KEY: ${MOVEME_SECRET_KEY}
+      MOVEME_TOKEN_EXPIRY_MINUTES: ${MOVEME_TOKEN_EXPIRY_MINUTES:-60}
+      MOVEME_PAYMENT_HOLD_MINUTES: ${MOVEME_PAYMENT_HOLD_MINUTES:-5}
+      MOVEME_CORS_ORIGINS: ${MOVEME_CORS_ORIGINS:-}
+      MOVEME_ADMIN_EMAIL: ${MOVEME_ADMIN_EMAIL:-}
+      MOVEME_ADMIN_PASSWORD: ${MOVEME_ADMIN_PASSWORD:-}
+      MOVEME_DEMO_PASSWORD: ${MOVEME_DEMO_PASSWORD:-}
+      PORT: ${PORT:-8000}
+    volumes:
+      - moveme-data:/data
+    restart: unless-stopped
+
+volumes:
+  moveme-data:
